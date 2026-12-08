@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS trips (
+  code TEXT PRIMARY KEY,
+  version INTEGER NOT NULL,
+  payload TEXT NOT NULL
+);
