@@ -1,142 +1,265 @@
 # TripSplit
 
-[Open the live TripSplit demo](https://tripsplit-group-trips.pratyakshaprasad7.chatgpt.site)
+### Plan together. Travel together. Settle fairly.
 
-[Open the live TripSplit demo](https://tripsplit-group-trips.pratyakshaprasad7.chatgpt.site)
+A collaborative trip planning and expense management application that brings shared itineraries, group expenses, budget tracking and payment settlements into a single workspace.
 
-[Open the live TripSplit demo](https://tripsplit-group-trips.pratyakshaprasad7.chatgpt.site)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_TripSplit-2EA44F?style=for-the-badge)](https://tripsplit-group-trips.pratyakshaprasad7.chatgpt.site)
 
-[Open the live TripSplit demo](https://tripsplit-group-trips.pratyakshaprasad7.chatgpt.site)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 
-[Open the live TripSplit demo](https://tripsplit-group-trips.pratyakshaprasad7.chatgpt.site)
+![TripSplit Homepage](screenshots/home.png)
 
-[Open the live TripSplit demo](https://tripsplit-group-trips.pratyakshaprasad7.chatgpt.site)
+## Overview
 
-[Open the live TripSplit demo](https://tripsplit-group-trips.pratyakshaprasad7.chatgpt.site)
+Managing a group trip often involves scattered messages, complicated spreadsheets and confusion over who owes whom.
 
-[Open the live TripSplit demo](https://tripsplit-group-trips.pratyakshaprasad7.chatgpt.site)
+TripSplit simplifies this process by allowing travelers to collaboratively plan routes, record shared expenses, monitor individual balances and calculate final settlements.
 
-Deploy TripSplit on your Cloudflare Workers account to create a public submission URL.
-
-Deploy TripSplit on your Cloudflare Workers account to create a public submission URL.
-
-Deploy TripSplit on your Cloudflare Workers account to create a public submission URL.
-
-Deploy TripSplit on your Cloudflare Workers account to create a public submission URL.
-
-Deploy TripSplit on your Cloudflare Workers account to create a public submission URL.
-
-TripSplit gives a travel group one shared itinerary, expense ledger and settlement. Create a trip or choose **Try the Rajasthan demo** to get a private copy of the sample with four travelers, five stops and three expenses.
-
-## Run locally
-
-Install Node.js 24 or newer. Open a terminal in this folder and run:
-
-```sh
-node --test
-node server.mjs
-```
-
-Open [localhost:3000](http://localhost:3000). No dependency install or API keys are required. To test collaboration on one computer, copy the invite URL and open it in a private browser window.
-
-Node.js serves plain HTML, CSS and JavaScript over HTTP. SQLite stores trips on disk using the built-in Node SQLite module. The same API also supports Cloudflare Workers with D1. Each trip update compares revisions so overlapping writes cannot silently replace one another. Open trip views check for shared updates about every four seconds. TripSplit preserves in-progress edits and signals when updates are ready. **Refresh trip** fetches the latest saved state on demand.
+The application also accounts for travelers joining late or leaving early, ensuring that expenses are distributed among the appropriate participants.
 
 ## Features
 
-- Create a trip with dates and a base currency. Invite members with a link or code. The admin can edit settings, record a departure time or close the trip.
-- Insert, rename, reorder and remove stops. Each outgoing leg has its own travel mode and optional approximate distance and group cost. Distance-based suggestions offer options to compare. Add arrival and departure times and notes. The itinerary calculates the stay duration when both times are present.
-- Set an approximate group budget. The dashboard displays travel estimates and recorded expenses separately. Estimates never affect shares or settlement.
-- Record fixed and incidental expenses, choose the payer and participants, then split equally or enter exact shares.
-- View running balances. Closing freezes the ledger and displays total cost, individual contributions and shares, category and daily charts, and settlement payments.
-- Extras include rotating trip photography with pause and manual controls, personal traveler invitations, automatic sync, browser Back and Forward support, a seeded Rajasthan demo, live split previews, expandable itemized shares, CSV settlement export and a browser-local list of joined trips.
+### Trip Management
 
-## Rulebook walkthrough
+- Create trips with custom dates and base currencies.
+- Invite travelers through shareable links or invitation codes.
+- Manage administrator and member permissions.
+- Record individual arrival and departure times.
+- Maintain a browser-local history of joined trips.
 
-| Requirement | Where to try it |
-| --- | --- |
-| Shared trip and separate roles | Open the demo as admin. Copy the invite into a second browser session and join as a member. The People tab displays both roles. Admins can also use Add traveler and send a one-use personal invitation. |
-| Departures and automatic sync | In People, an admin selects Manage departure and saves the route stop and time. The second session receives the change automatically. The member is excluded by default for expenses dated at or after departure. |
-| Multiple stops and travel modes | In Route, use Insert after, Move up, Move down, and Remove. Each adjacent leg has its own choice of car/cab, bus, train, flight, bike/two-wheeler, or walking. |
-| Equal, exact, and fixed costs | Use Expenses. Choose the payer and participants, then enter equal or exact shares. Use the fixed-cost checkbox for deposits or bookings. The split preview and ledger show allocations. |
-| Late joiners and overrides | Set a historical expense date. Only eligible people are selected. An admin can enable and explicitly select an out-of-window traveler. |
-| Running and final balances | Open Balances during the trip. When finished, the admin closes it in People to reveal the spending charts, settlement payments, and CSV export. |
-| Extra planning features | Add a group budget, enter per-leg cost estimates, and compare travel modes based on entered distance. Record expenses separately to affect settlement. |
+### Itinerary Planning
 
-## Participation and settlement
+- Create and organize multi-destination travel routes.
+- Insert, rename, reorder and remove destinations.
+- Select transportation modes for individual travel legs.
+- Estimate travel distances and transportation costs.
+- Track arrival times, departure times and stay durations.
 
-A traveler is included by default when the expense timestamp is on or after their recorded join time and before their recorded departure. The admin can enable an override and manually select an otherwise ineligible participant. Changing a departure date updates eligibility for new entries while keeping the recorded shares of existing expenses.
+### Expense Management
 
-Amounts are integers in the currency's minor unit. Equal splits distribute leftover units one at a time in member order. Exact shares must add up to the total. Each person's balance is the amount paid minus their share of costs.
+- Record fixed and incidental expenses.
+- Select individual payers and participating members.
+- Split expenses equally or assign exact contributions.
+- Preview expense allocations before saving.
+- Account for late arrivals and early departures.
 
-Settlement cancels circular obligations through net balances. For up to 16 travelers with nonzero balances, the algorithm finds the largest possible number of disjoint groups with zero net balance. Settling within these groups gives the minimum possible payment count. For larger sets it matches debtors and creditors directly, clearing all debts without a guarantee of the minimum transaction count.
+### Budget and Settlement
 
-Trip membership uses a browser-stored access token. Clearing site storage removes that browser's credentials, including admin access. The invite code allows new members to join while the trip is open. Share it with the group.
+- Set and monitor a group budget.
+- Track estimated and actual expenses separately.
+- View individual contributions and outstanding balances.
+- Calculate settlement payments.
+- Generate category-wise and daily spending charts.
+- Export settlement reports in CSV format.
 
-## Environment
+### Collaboration
 
-| Variable | Local default | Use |
-| --- | --- | --- |
-| PORT | 3000 | HTTP listener port |
-| DATA_FILE | data/tripsplit.sqlite | SQLite file on a writable persistent volume |
+- Automatic synchronization between active trip members.
+- Revision-based conflict detection.
+- Protection against silent overwriting of concurrent updates.
+- Individual traveler invitations.
 
-To load a local env file explicitly, copy .env.example to .env and run `node --env-file=.env server.mjs`.
+## Application Preview
 
-## Publish and submit
+| Route Planning | Expense Settlement |
+|:---:|:---:|
+| [![Route Planning](screenshots/route.png)](screenshots/route.png) | [![Settlement Dashboard](screenshots/settlement.png)](screenshots/settlement.png) |
 
-1. PromptWars is a solo, AI-prompted build challenge. The event announcement requires building through AI prompts and prohibits handwritten code. TripSplit was generated with Codex from the participant's prompt and uses Node.js and SQLite.
-2. Create a public GitHub repository and upload the **contents of this folder** to the repository root, including this README, screenshots and Dockerfile. The database files stay local.
-3. Use the Cloudflare Workers steps below to deploy under your account. If using Render instead, create a **Web Service** from the GitHub repository and select **Docker**. Use a plan that supports a persistent disk. Mount it at `/data`, set `DATA_FILE=/data/tripsplit.sqlite`, and set the health check path to `/health`. Deploy. [Docker setup](https://render.com/docs/docker) · [Persistent disks](https://render.com/docs/disks)
-4. Open the HTTPS URL in a private window. Verify the homepage, the demo, the invite and join flow in a separate session, and the final report. Add your deployed URL near the top of this README.
-5. Submit the public website URL and the GitHub repository URL through the event's submission portal. The event announcement lists registration by **8 December, 12:00 PM IST** and submissions from **12:00 PM to 6:00 PM IST** that day. [Hack2Skill event page](https://hack2skill.com/event/promptwars-x-codersofiitp) The PDF leaves the evaluation end date as a placeholder. Confirm the date with the organizers and keep the site available until then. Include the captioned walkthrough supplied separately as TripSplit-Final-Demo.mp4.
+Select an image to view it at full resolution.
 
-### Demo walkthrough
+## Technology Stack
 
-Open the Rajasthan demo, show the five-stop route and its travel modes, invite a new member in another browser session, then add a backdated expense and point out the eligibility rules. Close the trip and show the spending charts and settlement payments.
+| Layer | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Node.js |
+| Database | SQLite |
+| Cloud Deployment Support | Cloudflare Workers, D1 |
+| Containerization | Docker |
+| Testing | Node.js Test Runner |
+| Version Control | Git and GitHub |
 
-## Deploy with Cloudflare Workers and D1
+## How It Works
 
-### Browser setup
+1. **Create a trip** — Enter the trip details, dates, currency and budget.
+2. **Invite travelers** — Share an invitation link or code with the group.
+3. **Plan the route** — Add destinations, transportation modes and estimated costs.
+4. **Record expenses** — Select the payer, participants and splitting method.
+5. **Track balances** — Monitor contributions and outstanding amounts throughout the trip.
+6. **Close the trip** — Generate the final settlement and export the report.
 
-1. Sign in to [Cloudflare](https://dash.cloudflare.com/) and open **Storage & databases → D1**. Create a database named `tripsplit` and copy its database ID.
-2. Open that database's SQL console and execute the contents of `schema.sql` from this repository.
-3. Replace `REPLACE_WITH_D1_DATABASE_ID` in `wrangler.toml` with the ID you copied. Keep the binding name `DB`. Commit the change to your public GitHub repository.
-4. In **Workers & Pages**, create a Worker by connecting the GitHub repository. Use the repository root, leave the build command blank, and deploy with `npx wrangler deploy`. Complete any account prompt to enable your Workers subdomain.
-5. Copy the `workers.dev` URL from the deployment. Open it in a private window and create a Rajasthan demo trip. Confirm a second browser can join and see the same trip.
+## Technical Implementation
 
-[Cloudflare Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/) · [Cloudflare D1 setup](https://developers.cloudflare.com/d1/get-started/)
+### Expense Allocation
 
-### Terminal setup
+All monetary values are stored as integers in the smallest unit of the selected currency to avoid floating-point rounding errors.
 
-Use the included Worker, D1 schema, and Wrangler config if you want to host the app on your own Cloudflare account. D1 is available within Workers Free plan quotas.
+For equal splits, remaining units are distributed individually among participants. Exact splits are validated to ensure that the assigned shares match the total expense.
 
-```sh
+### Participation-Based Expense Splitting
+
+Traveler eligibility is determined using the recorded joining and departure timestamps.
+
+- Travelers joining late are excluded by default from earlier expenses.
+- Travelers leaving early are excluded by default from subsequent expenses.
+- Administrators can manually override eligibility when necessary.
+- Existing expense allocations are preserved when departure details change.
+
+### Settlement Algorithm
+
+Each traveler's net balance is calculated as:
+
+```text
+Net Balance = Total Amount Paid − Individual Expense Share
+```
+
+| Balance | Interpretation |
+|---|---|
+| Positive | Amount to receive |
+| Negative | Amount to pay |
+| Zero | Fully settled |
+
+For up to 16 travelers with non-zero balances, the settlement algorithm identifies the maximum number of disjoint zero-sum groups to minimize the number of payment transactions.
+
+For larger groups, a direct debtor-creditor matching approach is used to settle outstanding balances without guaranteeing the minimum transaction count.
+
+### Data Synchronization
+
+The application uses revision-based updates to detect conflicting modifications.
+
+Active trip sessions periodically check for updates approximately every four seconds while preserving in-progress edits.
+
+### Data Persistence
+
+Trip information is stored using SQLite for local execution. Cloudflare D1 is supported for cloud deployment.
+
+Browser-stored access tokens maintain trip membership and administrative access.
+
+## Project Structure
+
+| File / Directory | Purpose |
+|---|---|
+| [`public/`](public/) | Frontend interface and static assets |
+| [`screenshots/`](screenshots/) | Application previews |
+| [`server.mjs`](server.mjs) | Local Node.js server |
+| [`api.mjs`](api.mjs) | Application API |
+| [`ledger.mjs`](ledger.mjs) | Expense allocation and settlement logic |
+| [`ledger.test.mjs`](ledger.test.mjs) | Automated ledger tests |
+| [`schema.sql`](schema.sql) | Database schema |
+| [`worker.mjs`](worker.mjs) | Cloudflare Workers entry point |
+| [`wrangler.toml`](wrangler.toml) | Cloudflare deployment configuration |
+| [`Dockerfile`](Dockerfile) | Container configuration |
+| [`package.json`](package.json) | Project metadata and scripts |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 24 or later
+- Git
+- A modern web browser
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/PRATYAKSHA-PRASAD/tripsplit.git
+cd tripsplit
+```
+
+### 2. Start the application
+
+```bash
+node server.mjs
+```
+
+### 3. Access the Application
+
+**Live Website**
+
+[Launch TripSplit](https://tripsplit-group-trips.pratyakshaprasad7.chatgpt.site)
+
+**Local Development**
+
+After starting the server, open `http://localhost:3000` in your browser.
+
+No additional dependency installation or external API keys are required for local execution.
+
+## Testing
+
+Run the automated test suite using:
+
+```bash
+node --test
+```
+
+To manually test collaboration, create a trip and open its invitation link in a separate browser session or private window.
+
+## Environment Configuration
+
+| Variable | Default Value | Description |
+|---|---|---|
+| `PORT` | `3000` | HTTP server port |
+| `DATA_FILE` | `data/tripsplit.sqlite` | SQLite database location |
+
+## Deployment
+
+TripSplit supports multiple deployment options.
+
+- **Node.js and SQLite** — Local execution or server hosting with persistent storage.
+- **Cloudflare Workers and D1** — Serverless application hosting.
+- **Docker** — Containerized deployment.
+
+### Cloudflare Workers
+
+Authenticate and create a D1 database.
+
+```bash
 npx wrangler@latest login
 npx wrangler@latest d1 create tripsplit
 ```
 
-If Wrangler offers to edit the config automatically, decline. Copy only the database ID into `database_id` in `wrangler.toml`. Keep the binding name `DB`.
+Update `database_id` in `wrangler.toml` with the generated database ID, keeping the binding name `DB`.
 
-```sh
+Initialize the database and deploy.
+
+```bash
 npx wrangler@latest d1 execute tripsplit --remote --file=schema.sql
 npx wrangler@latest deploy
 ```
 
-Open the HTTPS URL printed by Wrangler. [Cloudflare D1 setup](https://developers.cloudflare.com/d1/get-started/) · [D1 usage limits and pricing](https://developers.cloudflare.com/d1/platform/pricing/)
+## Try the Demo
 
-## Screenshots
+Select **Try the Rajasthan Demo** on the homepage to explore a preconfigured trip containing:
 
-![TripSplit homepage](screenshots/home.png)
+- 4 travelers
+- 5 destinations
+- 3 recorded expenses
+- A sample itinerary and settlement workflow
 
-![Shared route](screenshots/route.png)
+Each demo creates a separate copy of the sample trip.
 
-![Spending charts and settlement](screenshots/settlement.png)
+## Limitations
 
+- Clearing browser storage removes locally stored access credentials.
+- Automatic synchronization uses periodic polling.
+- Minimum-transaction settlement is guaranteed for up to 16 non-zero balances.
+- Travel cost estimates are maintained separately from actual expenses.
 
+## Project Background
 
+TripSplit was developed for **PromptWars**, a solo AI-assisted application development challenge.
 
-## Design assets
+The application was generated using OpenAI Codex through iterative prompting, following the competition's prompt-based development requirements.
 
-The friends-trip cover was made with the built-in image generator. Prompt: “Photorealistic, beautiful wide editorial travel photo for a modern friends-trip planner cover. Three young adult Indian friends with small daypacks on the RIGHT THIRD, seen from behind on a safe scenic viewpoint, looking out over a misty green Western Ghats valley and a winding road at golden sunrise. Layers of lush mountain ridges, cinematic but natural warm light, inviting sense of friendship and travel, no fort, no architecture, no text or graphics. Left third mostly landscape and soft shadow so a website headline can be overlaid. Landscape 3:2 crop.”
+## Author
 
+**Pratyaksha Prasad**  
+Indian Institute of Technology Patna
 
-The gallery also includes an earlier generated Rajasthan fort cover, a Goa coastal road, a Ladakh lake at dusk, Munnar tea gardens, a Sikkim ridge, Kerala backwaters, and a road in Kutch. All eight images were generated with the built-in image generator and are bundled locally.
+[GitHub](https://github.com/PRATYAKSHA-PRASAD) · [LinkedIn](https://www.linkedin.com/in/pratyaksha-prasad-9a1449316/)
